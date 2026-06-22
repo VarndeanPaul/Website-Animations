@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motion & Movement on the Web — AAQ IT Level 3 Unit 3</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+</head>
+<body>
+
+<div class="reader">
+
+  <div class="unit-badge"><i class="ti ti-brand-css3" aria-hidden="true"></i> AAQ IT Level 3 &middot; Unit 3: Website Development</div>
+  <h1>Motion and movement on the web</h1>
+  <p class="intro">Animations and interactive effects make websites feel alive — but only when used thoughtfully. This reader covers the four main techniques web developers use to add motion to pages.</p>
+
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active" onclick="showTab('micro', this)" role="tab">Micro-interactions</button>
+    <button class="tab-btn" onclick="showTab('animation', this)" role="tab">Animation</button>
+    <button class="tab-btn" onclick="showTab('parallax', this)" role="tab">Parallax scrolling</button>
+    <button class="tab-btn" onclick="showTab('slider', this)" role="tab">Image sliders</button>
+    <button class="tab-btn activity-tab" onclick="showTab('activity', this)" role="tab">🎯 Activity</button>
+    <button class="tab-btn lab-tab" onclick="showTab('lab', this)" role="tab">💻 CSS/JS lab</button>
+  </nav>
+
+  <!-- ===== MICRO-INTERACTIONS ===== -->
+  <section id="micro" class="section active">
+    <span class="key-term">Topic 1</span>
+    <h2>Micro-interactions</h2>
+    <p>A <strong>micro-interaction</strong> is a tiny animation triggered by a specific user action. They last only a fraction of a second, but they do important work: they confirm that something happened, give the interface personality, and guide the user's eye.</p>
+    <p>Think of them as the interface's body language — a nod when you click a button, a slight wince when you type the wrong password.</p>
+
+    <h3>Button highlighting</h3>
+    <p>When a user hovers over or clicks a button, a visual change signals it is interactive. This uses CSS transitions to smoothly shift colour, elevation, or scale.</p>
+    <div class="demo-area">
+      <div class="demo-label">Try hovering and clicking these buttons</div>
+      <div class="flex-row">
+        <button class="demo-btn">Hover me</button>
+        <button class="demo-btn-ripple" onclick="ripple(this)">Click for ripple</button>
+      </div>
+    </div>
+
+    <h3>Small animations as feedback</h3>
+    <p>Looping or triggered animations communicate status — a spinning icon while loading, a bouncing notification dot, a pulsing indicator showing something is live.</p>
+    <div class="demo-area">
+      <div class="demo-label">Common feedback animations</div>
+      <div class="flex-row" style="align-items:center">
+        <div class="anim-item">
+          <div class="spin-demo"></div>
+          <div class="anim-label">Loading</div>
+        </div>
+        <div class="anim-item">
+          <div class="pulse-dot"></div>
+          <div class="anim-label">Live</div>
+        </div>
+        <div class="anim-item" style="flex-direction:row;gap:10px;align-items:center">
+          <button class="demo-btn" style="font-size:13px;padding:7px 14px" onclick="showToast()">Save</button>
+          <div class="toast" id="demo-toast"><i class="ti ti-check" style="color:#1D9E75"></i> Saved!</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Progress bars</h3>
+    <p>A progress bar fills from left to right to show completion — of an upload, a quiz, a checkout process. The animated fill is a micro-interaction: it gives the user a sense of pace and keeps them from feeling stuck.</p>
+    <div class="demo-area">
+      <div class="demo-label">Animated progress bar</div>
+      <div class="progress-info">Question <span id="q-num">2</span> of 5</div>
+      <div class="progress-wrap"><div class="progress-fill" id="prog-fill" style="width:40%"></div></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="demo-btn sm" onclick="updateProgress(-1)">← Back</button>
+        <button class="demo-btn sm" onclick="updateProgress(1)">Next →</button>
+      </div>
+    </div>
+
+    <h3>Form field feedback</h3>
+    <p>When a user types in a form, real-time feedback — a green border for valid input, a red shake for errors — is delivered through CSS transitions and JavaScript. This is faster and clearer than waiting until form submission.</p>
+    <div class="demo-area">
+      <div class="demo-label">Type in the field to see live feedback</div>
+      <label class="form-label">Email address</label>
+      <input type="text" class="demo-input" id="email-input" placeholder="your@email.com" oninput="validateEmail(this)" />
+      <div class="feedback-msg" id="email-msg"></div>
+    </div>
+
+    <div class="concept-card purple-accent">
+      <span class="key-term">Key principle</span>
+      <p>Micro-interactions should be <strong>subtle and fast</strong> — usually 150–300ms. They must never interrupt the user's flow, only support it.</p>
+    </div>
+  </section>
+
+  <!-- ===== ANIMATION ===== -->
+  <section id="animation" class="section">
+    <span class="key-term teal">Topic 2</span>
+    <h2>Animation</h2>
+    <p>Animation on a website refers to <strong>larger motion effects</strong> that move elements around the page — not just colour changes, but things sliding in, fading up, bouncing, or drawing attention to a key message.</p>
+    <p>Animations serve two purposes on a professional website: to <strong>draw the user's eye</strong> to important content, and to <strong>support interaction</strong> by making transitions feel natural (e.g. a modal fading in rather than just appearing).</p>
+
+    <div class="demo-area">
+      <div class="demo-label">Trigger animations</div>
+      <div class="flex-row">
+        <button class="demo-btn" onclick="animateBox('fade')">Fade in</button>
+        <button class="demo-btn" onclick="animateBox('slide')">Slide up</button>
+        <button class="demo-btn" onclick="animateBox('bounce')">Bounce</button>
+      </div>
+      <div id="anim-box" class="anim-box">✨ Animation in action</div>
+    </div>
+
+    <h3>Using animation to draw attention</h3>
+    <p>A well-placed animation can act like a highlighter on a page — it tells the user "look here first." Examples include a call-to-action button that gently pulses, a hero heading that fades in on page load, or a card that lifts when hovered.</p>
+
+    <h3>Supporting user interaction</h3>
+    <p>Transitions between states (open/closed menus, expanding cards, page changes) feel jarring without animation. A 300ms ease-in-out transition helps the brain track what changed.</p>
+
+    <div class="dos-donts">
+      <div class="do-box">
+        <div class="box-label">✓ Do</div>
+        <p>Use animation on page load to reveal the main heading and hero image — it guides the eye to the most important content first.</p>
+      </div>
+      <div class="dont-box">
+        <div class="box-label">✗ Don't</div>
+        <p>Animate every paragraph, image, and button on the page. Too much motion splits attention and makes the site feel chaotic.</p>
+      </div>
+    </div>
+    <div class="dos-donts">
+      <div class="do-box">
+        <div class="box-label">✓ Do</div>
+        <p>Animate menus, modals and carousels so the user can follow what is happening spatially on screen.</p>
+      </div>
+      <div class="dont-box">
+        <div class="box-label">✗ Don't</div>
+        <p>Loop a distracting animation near a block of text the user is trying to read. Motion in peripheral vision is very hard to ignore.</p>
+      </div>
+    </div>
+
+    <div class="concept-card teal-accent">
+      <span class="key-term teal">Key principle</span>
+      <p>Animation must <strong>serve the user</strong> not impress them. Ask: does this animation help the user understand what to do next, or does it just look cool? If it's the latter, remove it — or at least make it optional for users who prefer reduced motion.</p>
+    </div>
+  </section>
+
+  <!-- ===== PARALLAX ===== -->
+  <section id="parallax" class="section">
+    <span class="key-term coral">Topic 3</span>
+    <h2>Parallax scrolling</h2>
+    <p><strong>Parallax scrolling</strong> is a technique where background and foreground layers move at different speeds as the user scrolls. Because the background moves slower than the foreground, it creates the illusion of depth — like looking out of a moving car window.</p>
+    <p>The name comes from the word <em>parallax</em> — the apparent shift of an object when viewed from two different positions. It is used in films and video games and is now a widely-used web design effect.</p>
+
+    <h3>How it works: background vs foreground</h3>
+    <div class="concept-card coral-accent">
+      <p><strong>Background layer</strong> — moves slowly (e.g. 20–40% of scroll speed). This is often a large image, a sky, or an abstract shape. Because it barely moves, it feels distant.</p>
+      <p><strong>Foreground layer</strong> — moves at full scroll speed (100%), or stays fixed. This is the main text, icons, or product imagery the user is reading.</p>
+    </div>
+
+    <div class="demo-area" style="padding:0.75rem">
+      <div class="demo-label" style="padding:0.75rem 0 0.5rem 0.75rem">Move your mouse up and down in this window to simulate scrolling</div>
+      <div class="parallax-window" id="parallax-win" onmousemove="moveParallax(event)" ontouchmove="touchParallax(event)" onmouseleave="resetParallax()">
+        <div class="parallax-bg" id="p-bg">
+          <svg width="300" height="150" style="position:absolute;top:0;left:0;opacity:0.4" aria-hidden="true">
+            <circle cx="40" cy="30" r="1.5" fill="#fff"/>
+            <circle cx="120" cy="60" r="1" fill="#fff"/>
+            <circle cx="200" cy="20" r="2" fill="#fff"/>
+            <circle cx="260" cy="80" r="1.5" fill="#fff"/>
+            <circle cx="80" cy="90" r="1" fill="#fff"/>
+            <circle cx="170" cy="40" r="2" fill="#fff"/>
+          </svg>
+          <div class="parallax-bg-label">
+            <div style="font-size:28px;margin-bottom:4px">🌄</div>
+            Background (slow layer)
+          </div>
+        </div>
+        <div id="p-fg" class="parallax-fg">
+          <div class="parallax-fg-pill">Foreground content (full speed)</div>
+        </div>
+        <div class="parallax-hint">Move mouse up/down over this area</div>
+      </div>
+    </div>
+
+    <h3>When to use parallax</h3>
+    <p>Parallax works best on <strong>hero sections</strong> (the big area at the top of the page), storytelling pages that scroll through a narrative, and portfolio or landing pages where impact matters. It is less suitable for content-heavy pages like news articles or e-commerce product listings.</p>
+
+    <div class="dos-donts">
+      <div class="do-box">
+        <div class="box-label">✓ Do</div>
+        <p>Use parallax on a hero section with a landscape image behind your headline — it adds depth without distracting from the message.</p>
+      </div>
+      <div class="dont-box">
+        <div class="box-label">✗ Don't</div>
+        <p>Apply parallax to every section on the page, or use it on mobile without testing — it can cause layout issues and motion sickness on small screens.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDER ===== -->
+  <section id="slider" class="section">
+    <span class="key-term amber">Topic 4</span>
+    <h2>Image sliders (carousels)</h2>
+    <p>An <strong>image slider</strong> — also called a carousel — displays multiple images in the same space on the page. Only one image is visible at a time; the others are hidden off-screen. The user (or the page itself, on a timer) advances through them.</p>
+    <p>This is a common solution when a designer wants to show several images — a product from different angles, a portfolio of work, team photos — without taking up large amounts of vertical space.</p>
+
+    <div class="demo-area" style="padding:0.75rem">
+      <div class="demo-label" style="padding:0.5rem 0.25rem">Interactive slider demo — click the arrows or dots</div>
+      <div class="slider-wrap">
+        <div class="slider-track" id="slider-track">
+          <div class="slider-slide slide-1"><div class="slide-inner"><div class="slide-emoji">🏔️</div><div>Slide 1 — Mountain</div></div></div>
+          <div class="slider-slide slide-2"><div class="slide-inner"><div class="slide-emoji">🌊</div><div>Slide 2 — Ocean</div></div></div>
+          <div class="slider-slide slide-3"><div class="slide-inner"><div class="slide-emoji">🌅</div><div>Slide 3 — Sunset</div></div></div>
+          <div class="slider-slide slide-4"><div class="slide-inner"><div class="slide-emoji">🌲</div><div>Slide 4 — Forest</div></div></div>
+        </div>
+        <div class="slider-controls">
+          <button class="slider-prev" onclick="slide(-1)" aria-label="Previous slide">←</button>
+          <div id="dots" class="dots-wrap">
+            <div class="slider-dot active" onclick="goTo(0)"></div>
+            <div class="slider-dot" onclick="goTo(1)"></div>
+            <div class="slider-dot" onclick="goTo(2)"></div>
+            <div class="slider-dot" onclick="goTo(3)"></div>
+          </div>
+          <button class="slider-next" onclick="slide(1)" aria-label="Next slide">→</button>
+        </div>
+      </div>
+    </div>
+
+    <h3>Key components of a slider</h3>
+    <div class="concept-card amber-accent">
+      <p><strong>Track</strong> — a wide container holding all images side by side. Only the viewport-width portion is visible.</p>
+      <p><strong>Navigation arrows</strong> — buttons that increment or decrement the position of the track.</p>
+      <p><strong>Dot indicators</strong> — small dots below showing how many slides exist and which is active. Often the active dot is elongated or filled.</p>
+      <p><strong>Auto-advance</strong> — some sliders progress automatically every 3–5 seconds, with a pause on hover.</p>
+    </div>
+
+    <div class="dos-donts">
+      <div class="do-box">
+        <div class="box-label">✓ Do</div>
+        <p>Always include visible navigation arrows and dot indicators. Never hide the controls — users need to know they can interact.</p>
+      </div>
+      <div class="dont-box">
+        <div class="box-label">✗ Don't</div>
+        <p>Auto-advance too quickly or without pause on hover. Users need time to read or look at each slide; rushing them creates frustration.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACTIVITY ===== -->
+  <section id="activity" class="section">
+    <div class="activity-header">
+      <div class="activity-badge">Activity</div>
+      <h2 style="margin:0.25rem 0 0.5rem">Website motion hunt</h2>
+      <p style="margin:0;font-size:14px">Visit three real websites and identify animated elements from this unit. Use the checklists below to record what you find and write a short note about each one.</p>
+    </div>
+
+    <div class="website-card">
+      <div class="website-name">Website 1</div>
+      <input type="text" class="demo-input url-input" id="url1" placeholder="Enter the website URL, e.g. apple.com" />
+      <div class="checklist">
+        <div class="check-item"><input type="checkbox" id="c1a" onchange="updateProg(1)"><label for="c1a">Button / link micro-interaction (hover or click effect)</label></div>
+        <div class="check-item"><input type="checkbox" id="c1b" onchange="updateProg(1)"><label for="c1b">Small animation (loading spinner, pulsing element, icon animation)</label></div>
+        <div class="check-item"><input type="checkbox" id="c1c" onchange="updateProg(1)"><label for="c1c">Progress bar or step indicator</label></div>
+        <div class="check-item"><input type="checkbox" id="c1d" onchange="updateProg(1)"><label for="c1d">Form feedback (colour change, error or success message)</label></div>
+        <div class="check-item"><input type="checkbox" id="c1e" onchange="updateProg(1)"><label for="c1e">Scroll-triggered animation (element fades/slides in as you scroll)</label></div>
+        <div class="check-item"><input type="checkbox" id="c1f" onchange="updateProg(1)"><label for="c1f">Parallax scrolling (background moves slower than foreground)</label></div>
+        <div class="check-item"><input type="checkbox" id="c1g" onchange="updateProg(1)"><label for="c1g">Image slider / carousel</label></div>
+      </div>
+      <textarea class="notes-area" id="notes1" placeholder="Notes: describe where you found these effects and what purpose they serve…"></textarea>
+      <div class="progress-row">
+        <div class="progress-wrap" style="flex:1;height:5px"><div class="progress-fill" id="p1-fill" style="width:0%;background:#534AB7"></div></div>
+        <span id="p1-count" class="prog-count">0/7 found</span>
+      </div>
+    </div>
+
+    <div class="website-card">
+      <div class="website-name">Website 2</div>
+      <input type="text" class="demo-input url-input" id="url2" placeholder="Enter the website URL" />
+      <div class="checklist">
+        <div class="check-item"><input type="checkbox" id="c2a" onchange="updateProg(2)"><label for="c2a">Button / link micro-interaction (hover or click effect)</label></div>
+        <div class="check-item"><input type="checkbox" id="c2b" onchange="updateProg(2)"><label for="c2b">Small animation (loading spinner, pulsing element, icon animation)</label></div>
+        <div class="check-item"><input type="checkbox" id="c2c" onchange="updateProg(2)"><label for="c2c">Progress bar or step indicator</label></div>
+        <div class="check-item"><input type="checkbox" id="c2d" onchange="updateProg(2)"><label for="c2d">Form feedback (colour change, error or success message)</label></div>
+        <div class="check-item"><input type="checkbox" id="c2e" onchange="updateProg(2)"><label for="c2e">Scroll-triggered animation (element fades/slides in as you scroll)</label></div>
+        <div class="check-item"><input type="checkbox" id="c2f" onchange="updateProg(2)"><label for="c2f">Parallax scrolling (background moves slower than foreground)</label></div>
+        <div class="check-item"><input type="checkbox" id="c2g" onchange="updateProg(2)"><label for="c2g">Image slider / carousel</label></div>
+      </div>
+      <textarea class="notes-area" id="notes2" placeholder="Notes: describe where you found these effects and what purpose they serve…"></textarea>
+      <div class="progress-row">
+        <div class="progress-wrap" style="flex:1;height:5px"><div class="progress-fill" id="p2-fill" style="width:0%;background:#1D9E75"></div></div>
+        <span id="p2-count" class="prog-count">0/7 found</span>
+      </div>
+    </div>
+
+    <div class="website-card">
+      <div class="website-name">Website 3</div>
+      <input type="text" class="demo-input url-input" id="url3" placeholder="Enter the website URL" />
+      <div class="checklist">
+        <div class="check-item"><input type="checkbox" id="c3a" onchange="updateProg(3)"><label for="c3a">Button / link micro-interaction (hover or click effect)</label></div>
+        <div class="check-item"><input type="checkbox" id="c3b" onchange="updateProg(3)"><label for="c3b">Small animation (loading spinner, pulsing element, icon animation)</label></div>
+        <div class="check-item"><input type="checkbox" id="c3c" onchange="updateProg(3)"><label for="c3c">Progress bar or step indicator</label></div>
+        <div class="check-item"><input type="checkbox" id="c3d" onchange="updateProg(3)"><label for="c3d">Form feedback (colour change, error or success message)</label></div>
+        <div class="check-item"><input type="checkbox" id="c3e" onchange="updateProg(3)"><label for="c3e">Scroll-triggered animation (element fades/slides in as you scroll)</label></div>
+        <div class="check-item"><input type="checkbox" id="c3f" onchange="updateProg(3)"><label for="c3f">Parallax scrolling (background moves slower than foreground)</label></div>
+        <div class="check-item"><input type="checkbox" id="c3g" onchange="updateProg(3)"><label for="c3g">Image slider / carousel</label></div>
+      </div>
+      <textarea class="notes-area" id="notes3" placeholder="Notes: describe where you found these effects and what purpose they serve…"></textarea>
+      <div class="progress-row">
+        <div class="progress-wrap" style="flex:1;height:5px"><div class="progress-fill" id="p3-fill" style="width:0%;background:#D85A30"></div></div>
+        <span id="p3-count" class="prog-count">0/7 found</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CSS/JS LAB ===== -->
+  <section id="lab" class="section">
+    <span class="key-term">CSS/JS Lab</span>
+    <h2>Build your own animation</h2>
+    <p>Pick an effect below to see the CSS/JS code and a live preview. The code for each uses standard techniques you can copy directly into your own projects.</p>
+
+    <div class="effect-grid">
+      <div class="effect-option selected" onclick="selectEffect('hover')" id="opt-hover">
+        <div class="effect-name">Hover lift card</div>
+        <div class="effect-desc">An element lifts and adds a soft shadow on hover — great for product cards or links.</div>
+      </div>
+      <div class="effect-option" onclick="selectEffect('parallax')" id="opt-parallax">
+        <div class="effect-name">Parallax background</div>
+        <div class="effect-desc">A background image scrolls at 50% speed using CSS and JavaScript scroll events.</div>
+      </div>
+      <div class="effect-option" onclick="selectEffect('fadein')" id="opt-fadein">
+        <div class="effect-name">Scroll fade-in</div>
+        <div class="effect-desc">Elements animate into view using the Intersection Observer API — no jQuery needed.</div>
+      </div>
+      <div class="effect-option" onclick="selectEffect('form')" id="opt-form">
+        <div class="effect-name">Form validation feedback</div>
+        <div class="effect-desc">CSS transitions and JS add a coloured border and message as the user types.</div>
+      </div>
+    </div>
+
+    <div class="lab-preview" id="lab-preview">
+      <div class="hover-card" id="preview-card">
+        <div class="hover-card-icon">🎨</div>
+        <div class="hover-card-title">Hover over me</div>
+      </div>
+    </div>
+
+    <pre class="code-block" id="code-block">/* CSS — hover lift effect */
+.card {
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1),
+              box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 32px rgba(83,74,183,0.15);
+  border-color: #7F77DD;
+}
+
+/* That's it! No JavaScript needed. */</pre>
+
+    <div class="lab-tips">
+      <div class="lab-tips-title">What to try next</div>
+      <ul>
+        <li>Change the <code>0.3s</code> duration to <code>0.8s</code> — what does it feel like?</li>
+        <li>Replace <code>translateY(-8px)</code> with <code>scale(1.05)</code> for a zoom instead of a lift</li>
+        <li>Try combining effects: lift AND a colour border change on hover</li>
+        <li>Add <code>@media (prefers-reduced-motion: reduce) { .card { transition: none; } }</code> to respect accessibility settings</li>
+      </ul>
+    </div>
+  </section>
+
+</div><!-- end .reader -->
+
+<script src="script.js"></script>
+</body>
+</html>
